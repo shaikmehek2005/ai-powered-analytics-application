@@ -16,6 +16,10 @@ import {
   CartesianGrid,
 } from "recharts";
 
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || "http://127.0.0.1:8000"
+).replace(/\/+$/, "");
+
 function App() {
   // FILE UPLOAD
   const [selectedFile, setSelectedFile] = useState(null);
@@ -149,7 +153,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/upload",
+        `${API_BASE_URL}/upload`,
         {
           method: "POST",
           body: formData,
@@ -192,8 +196,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/clean?remove_duplicates=" +
-          removeDuplicates,
+        `${API_BASE_URL}/clean?remove_duplicates=${removeDuplicates}`,
         {
           method: "POST",
           body: formData,
@@ -243,7 +246,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/eda",
+        `${API_BASE_URL}/eda`,
         {
           method: "POST",
           body: formData,
@@ -290,7 +293,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/eda",
+        `${API_BASE_URL}/eda`,
         {
           method: "POST",
           body: formData,
@@ -341,7 +344,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/assistant/ask",
+        `${API_BASE_URL}/assistant/ask`,
         {
           method: "POST",
           headers: {
@@ -385,7 +388,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/assistant/insights"
+        `${API_BASE_URL}/assistant/insights`
       );
 
       const result = await response.json();
@@ -750,7 +753,7 @@ function App() {
                       </option>
                     ))}
                   </select>
-                  </div>
+                </div>
               </div>
 
               {edaLoading && <p>Updating dashboard...</p>}
@@ -921,8 +924,7 @@ function App() {
           </div>
 
           <p className="insights-note">
-            These insights are calculated from the Employee.csv
-            dataset configured in the backend.
+            These insights are calculated from the latest uploaded dataset.
           </p>
 
           <button
